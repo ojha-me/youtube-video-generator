@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube Video Generator
 
-## Getting Started
+> **Turn your ideas into full YouTube videos — automatically.**  
+> Powered by **Gemini Flash**, **Gemini Nano Banana**, **Next.js**, and **Remotion**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🧩 Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The **YouTube Story Video Generator** is an AI-powered full-stack web application that lets users create YouTube-style, narrated videos from simple prompts or ideas.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You enter a topic, and the app:
+1. Generates a **storyboard + script** using Gemini.
+2. Creates **scene-level image prompts** (or uses your uploaded visuals).
+3. Lets you **edit each scene** (text, images, timing).
+4. Renders a **final MP4 video** with subtitles, narration, and visuals — all in one click.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ✨ Features
 
-To learn more about Next.js, take a look at the following resources:
+- 🧠 **AI Storyboard Generator** — Generate scripts, scenes, and timestamps via Gemini Flash / Nano Banana.
+- 🖼️ **Image Integration** — Upload your own visuals or let AI suggest prompts.
+- 🎙️ **Voiceover Support** — Record or upload narration audio.
+- 🎬 **Video Rendering** — Powered by Remotion (React-based video rendering).
+- 💾 **Persistent Projects** — Projects and scenes stored in PostgreSQL via Prisma ORM.
+- 🔐 **JWT Auth** — Minimal and secure authentication system.
+- 🐳 **Dockerized Setup** — Fully containerized with PostgreSQL + MinIO for reproducible environments.
+- ⚡ **Modern UI** — Built with Next.js, Tailwind, shadcn/ui, and Zustand.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Tech Stack
 
-## Deploy on Vercel
+| Layer | Technology | Purpose |
+|-------|-------------|----------|
+| **Frontend + Backend** | Next.js (App Router) | Unified full-stack React app |
+| **Language** | TypeScript | Type-safe and scalable |
+| **AI Provider** | Gemini Flash / Gemini Nano Banana | Script, scene, and prompt generation |
+| **Video Rendering** | Remotion | React-based MP4 rendering |
+| **Database** | PostgreSQL | Primary datastore |
+| **ORM** | Prisma | Schema-first DB management |
+| **Auth** | JWT + bcrypt | Simple user auth |
+| **Storage** | Local FS / MinIO | File and media storage |
+| **Styling** | Tailwind CSS + shadcn/ui | Clean, modern UI |
+| **State Management** | Zustand | Lightweight project + scene state |
+| **Containerization** | Docker + Docker Compose | Reproducible environment |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
