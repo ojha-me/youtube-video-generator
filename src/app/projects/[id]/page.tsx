@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { ScenesManager } from '@/components/scenes/ScenesManager';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -45,6 +46,7 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
           <Badge variant={project.status === 'draft' ? 'secondary' : 'default'}>
             {project.status}
           </Badge>
+          <Button>Generate Narration</Button>
           <Link href="/">
             <Button variant="outline">Back to Dashboard</Button>
           </Link>
@@ -82,29 +84,24 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {project.scenes.map((scene) => (
-                <div key={scene.id} className="border rounded-lg p-4 bg-gray-50">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-sm text-blue-600">
-                      [{scene.startTime}s - {scene.endTime}s]
-                    </span>
-                    {scene.subtitle && (
-                      <Badge variant="outline">{scene.subtitle}</Badge>
-                    )}
-                  </div>
-                  <p className="text-gray-800">{scene.text}</p>
-                </div>
-              ))}
-            </div>
+            <ScenesManager projectId={id} scenes={project.scenes} />
           </CardContent>
         </Card>
       )}
 
       {project.scenes.length === 0 && (
         <Card>
-          <CardContent className="text-center py-8">
-            <p className="text-gray-500">No scenes generated yet.</p>
+          <CardHeader>
+            <CardTitle>Story Scenes</CardTitle>
+            <CardDescription>
+              Generated narration segments with timestamps
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center py-8">
+              <p className="text-gray-500 mb-4">No scenes generated yet.</p>
+              <ScenesManager projectId={id} scenes={[]} />
+            </div>
           </CardContent>
         </Card>
       )}
